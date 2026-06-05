@@ -1,46 +1,55 @@
+//Task 1 by chatgpt to design a student package and fill data and do operations in it
+
 package main
 
 import (
 	"fmt"
-	"learnstructs/student"
+	"math"
 )
 
-// type stu struct {
-// 	Name  string
-// 	Roll  int
-// 	Marks int
-// }
+type Shapes interface {
+	Area() float64
+}
 
-// func totalStu(s1 int, s2 int) {
-// 	fmt.Println()
-// }
+type Rectangle struct {
+	length  float64
+	breadth float64
+}
 
-// func printNames(s Stu) {
-// 	fmt.Println(s)
-// }
+func (r Rectangle) Area() float64 {
+	return r.length * r.breadth
+}
+
+type Circle struct {
+	radius float64
+}
+
+func (c Circle) Area() float64 {
+	return math.Pi * c.radius * c.radius
+}
+
+type Triangle struct {
+	side float64
+}
+
+func (t Triangle) Area() float64 {
+	return (math.Sqrt(3) / 4) * t.side * t.side
+}
 
 func main() {
-	stu1 := []student.Stud{
-		{Name: "Jay", Roll: 22, Marks: 99},
-		{Name: "Vaibhav", Roll: 23, Marks: 98},
-		{Name: "Ritik", Roll: 24, Marks: 97},
+	circle := Circle{
+		radius: 2.2,
+	}
+	rec := Rectangle{
+		length:  10,
+		breadth: 12,
+	}
+	tri := Triangle{
+		side: 4,
 	}
 
-	var totalMarks int
-	for i := 0; i < len(stu1); i++ {
-		totalMarks += stu1[i].Marks
+	shapes := []Shapes{circle, rec, tri}
+	for i := 0; i < len(shapes); i++ {
+		fmt.Println(shapes[i].Area())
 	}
-
-	fmt.Println(totalMarks)
-	amarks := student.AverageMarks(totalMarks, len(stu1))
-	fmt.Println(amarks)
-
-	stu1 = student.AddStudent(stu1, student.Stud{Name: "Bunty", Roll: 23, Marks: 44})
-	fmt.Println(stu1)
-
-	highestMarks, hName := student.FindTopper(stu1)
-	fmt.Printf("Highest marks in the batch is %d,\nand the name is %s\n", highestMarks, hName)
-
-	student.DisplayStudents(stu1)
-
 }
